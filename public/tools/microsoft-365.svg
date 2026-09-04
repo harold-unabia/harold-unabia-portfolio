@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60">
+  <rect width="120" height="60" rx="8" fill="#D83B01"/>
+  <path fill="#FFFFFF" d="M16 16l14-6 14 6v28l-14 6-14-6V16zm14 3.2L20.5 23v14l9.5 4.1 9.5-4.1V23L30 19.2z"/>
+  <text x="56" y="36" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">M365</text>
+</svg>

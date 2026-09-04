@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60">
+  <rect width="120" height="60" rx="8" fill="#1877F2"/>
+  <path fill="#FFFFFF" d="M14 16h6v12h12v-12h6v28h-6V33H20v11h-6V16z"/>
+  <path fill="#FF4A4A" d="M46 16l8 8-8 8v-5l5-3-5-3v-5z"/>
+  <text x="60" y="35" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="0.5">GHL</text>
+</svg>

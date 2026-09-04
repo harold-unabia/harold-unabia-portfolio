@@ -1,21 +1,28 @@
 import { Analytics } from "@vercel/analytics/next"
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Poppins, Playfair_Display } from "next/font/google"
 
 import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
+import MouseEffects from "@/components/motion/mouse-effects"
+import AuroraGradient from "@/components/motion/aurora-gradient"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { siteConfig } from "@/lib/site-config"
 import "./globals.css"
 
-const geistSans = Geist({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
 })
 
-const geistMono = Geist_Mono({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
 })
 
 export const metadata: Metadata = {
@@ -127,26 +134,35 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} bg-background`}
+      className={`${poppins.variable} ${playfair.variable} bg-background`}
     >
       <body className="min-h-dvh font-sans antialiased">
+        <MouseEffects
+          interactionMode="sniper"
+          color="#0D518C"
+          effectSize={65}
+          duration={0.3}
+          strokeWidth={1.5}
+          showLabel={false}
+        />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
+          <AuroraGradient />
           <a
             href="#home"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
           >
             Skip to content
           </a>
 
-          <div className="flex min-h-dvh flex-col">
+          <div className="relative z-1 flex min-h-dvh flex-col">
             <Navbar />
 
-            <main className="flex-1">{children}</main>
+            <main className="relative z-1 flex-1">{children}</main>
 
             <Footer />
           </div>
