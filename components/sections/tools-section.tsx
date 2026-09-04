@@ -18,7 +18,7 @@ const logoRow1: LogoItem[] = [
   {
     name: "SAP Fiori",
     displayLabel: "SAP Fiori",
-    icon: "/tools/sap.svg",
+    icon: "/tools/sap-fiori.svg",
   },
   {
     name: "Microsoft Excel",
@@ -26,27 +26,9 @@ const logoRow1: LogoItem[] = [
     icon: "/tools/microsoft-excel.svg",
   },
   {
-    name: "Microsoft 365",
-    displayLabel: "Microsoft 365",
-    icon: "/tools/microsoft-365.svg",
-  },
-  {
     name: "Power BI",
     displayLabel: "Power BI",
     icon: "/tools/power-bi.svg",
-  },
-];
-
-const logoRow2: LogoItem[] = [
-  {
-    name: "n8n",
-    displayLabel: "n8n",
-    icon: "/tools/n8n.svg",
-  },
-  {
-    name: "GoHighLevel (GHL)",
-    displayLabel: "GoHighLevel (GHL)",
-    icon: "/tools/ghl.svg",
   },
   {
     name: "SQL",
@@ -54,9 +36,62 @@ const logoRow2: LogoItem[] = [
     icon: "/tools/sql.svg",
   },
   {
-    name: "Excel Reporting",
-    displayLabel: "Excel Reporting",
-    icon: "/tools/microsoft-excel.svg",
+    name: "Microsoft 365",
+    displayLabel: "Microsoft 365",
+    icon: "/tools/microsoft-365.svg",
+  },
+];
+
+const logoRow2: LogoItem[] = [
+  {
+    name: "Next.js",
+    displayLabel: "Next.js",
+    icon: "/tools/nextjs.svg",
+  },
+  {
+    name: "React",
+    displayLabel: "React",
+    icon: "/tools/react.svg",
+  },
+  {
+    name: "TypeScript",
+    displayLabel: "TypeScript",
+    icon: "/tools/typescript.svg",
+  },
+  {
+    name: "Tailwind CSS",
+    displayLabel: "Tailwind CSS",
+    icon: "/tools/tailwind.svg",
+  },
+  {
+    name: "Framer Motion",
+    displayLabel: "Framer Motion",
+    icon: "/tools/framer-motion.svg",
+  },
+  {
+    name: "GSAP",
+    displayLabel: "GSAP",
+    icon: "/tools/gsap.svg",
+  },
+  {
+    name: "GitHub",
+    displayLabel: "GitHub",
+    icon: "/tools/github.svg",
+  },
+  {
+    name: "Vercel",
+    displayLabel: "Vercel",
+    icon: "/tools/vercel.svg",
+  },
+  {
+    name: "n8n",
+    displayLabel: "n8n",
+    icon: "/tools/n8n.svg",
+  },
+  {
+    name: "GoHighLevel (GHL)",
+    displayLabel: "GoHighLevel",
+    icon: "/tools/ghl.svg",
   },
 ];
 
@@ -182,7 +217,7 @@ export function ToolsSection() {
         <div className="space-y-2.5">
           <div className="px-5 text-center">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0D518C]">
-              02 &nbsp;·&nbsp; Automation + Systems
+              02 &nbsp;·&nbsp; Web &amp; Automation Systems
             </span>
           </div>
           <MarqueeRow logos={logoRow2} direction="right" />

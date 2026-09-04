@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "@/components/shared/container";
+import { InteractiveTilt } from "@/components/motion/interactive-tilt";
 
 interface FlowStep {
   step: string;
@@ -162,90 +163,92 @@ export function WorkflowSection() {
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-12">
           {/* Right Column: Hero Process Board Visualization */}
           <div className="order-1 lg:order-2 lg:sticky lg:top-28 lg:col-span-7 flex flex-col justify-between">
-            {/* Main Glass Surface */}
-            <div className="relative h-full w-full rounded-3xl border border-white/80 dark:border-white/15 bg-white/75 dark:bg-[#16202c]/85 p-6 sm:p-7 flex flex-col justify-between backdrop-blur-md shadow-[0_8px_30px_rgba(13,81,140,0.08)]">
-              
-              {/* Continuous Connected Process Node Bar */}
-              <div className="relative border-b border-[#0D518C]/15 dark:border-white/15 pb-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[0.84375rem] font-bold uppercase tracking-[0.16em] text-[#0D518C] dark:text-[#41C0F2]">
-                    OPERATIONAL CONTROL DIAGRAM
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0D518C]/20 dark:border-white/20 bg-[#0D518C]/[0.06] dark:bg-white/[0.08] px-3 py-1 font-mono text-xs font-semibold text-[#0D518C] dark:text-[#41C0F2]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#41C0F2]" />
-                    {currentStep.systemBadge}
-                  </span>
-                </div>
-              </div>
-
-              {/* Dynamic Interactive Flow Display — Vertically Balanced */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeStep}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="my-auto py-3 flex-1 flex flex-col justify-center"
-                >
-                  <div className="space-y-4">
-                    <div>
-                      <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D518C] dark:text-[#41C0F2]">
-                        ACTIVE WORKFLOW
-                      </span>
-
-                      <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#0F1720] dark:text-[#F5F7FA] sm:text-2xl">
-                        {currentStep.label}
-                      </h3>
-
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#5C6795] dark:text-[#B8C4D6]">
-                        {currentStep.description}
-                      </p>
-                    </div>
-
-                    {/* Connected Sequential Execution Line */}
-                    <div className="space-y-3 pt-1">
-                      <p className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#0D518C]/80 dark:text-[#41C0F2]/80">
-                        SEQUENTIAL ACTION STEPS
-                      </p>
-
-                      <div className="relative space-y-2.5 pl-4 border-l-2 border-[#0D518C]/20 dark:border-white/20">
-                        {currentStep.flow.map((item) => (
-                          <div key={item.title} className="relative group">
-                            {/* Timeline Dot */}
-                            <div className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-[#16202c] bg-[#0D518C] dark:bg-[#41C0F2]" />
-
-                            <div className="flex flex-wrap items-baseline gap-2">
-                              <span className="text-sm font-semibold text-[#0F1720] dark:text-[#F5F7FA]">
-                                {item.title}
-                              </span>
-                              <span className="text-xs text-[#5C6795] dark:text-[#B8C4D6]">
-                                — {item.detail}
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Restrained Operational Outcome Signal */}
-              <div className="pt-2">
-                <div className="flex items-center justify-between rounded-xl border border-[#0D518C]/15 dark:border-white/15 bg-[#0D518C]/[0.03] dark:bg-white/[0.05] px-4 py-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-2 w-2 rounded-full bg-[#41C0F2]" />
-                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0D518C] dark:text-[#41C0F2]">
-                      {currentStep.pillText}
+            <InteractiveTilt maxTilt={2.2} perspective={1400} className="h-full w-full">
+              {/* Main Glass Surface */}
+              <div className="relative h-full w-full rounded-3xl border border-white/80 dark:border-white/15 bg-white/75 dark:bg-[#16202c]/85 p-6 sm:p-7 flex flex-col justify-between backdrop-blur-md shadow-[0_8px_30px_rgba(13,81,140,0.08)]">
+                
+                {/* Continuous Connected Process Node Bar */}
+                <div className="relative border-b border-[#0D518C]/15 dark:border-white/15 pb-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[0.84375rem] font-bold uppercase tracking-[0.16em] text-[#0D518C] dark:text-[#41C0F2]">
+                      OPERATIONAL CONTROL DIAGRAM
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0D518C]/20 dark:border-white/20 bg-[#0D518C]/[0.06] dark:bg-white/[0.08] px-3 py-1 font-mono text-xs font-semibold text-[#0D518C] dark:text-[#41C0F2]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#41C0F2]" />
+                      {currentStep.systemBadge}
                     </span>
                   </div>
-                  <span className="text-xs font-semibold text-[#0F1720] dark:text-[#F5F7FA]">
-                    {currentStep.metricText}
-                  </span>
+                </div>
+
+                {/* Dynamic Interactive Flow Display — Vertically Balanced */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeStep}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.35, ease: "easeOut" }}
+                    className="my-auto py-3 flex-1 flex flex-col justify-center"
+                  >
+                    <div className="space-y-4">
+                      <div>
+                        <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D518C] dark:text-[#41C0F2]">
+                          ACTIVE WORKFLOW
+                        </span>
+
+                        <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#0F1720] dark:text-[#F5F7FA] sm:text-2xl">
+                          {currentStep.label}
+                        </h3>
+
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#5C6795] dark:text-[#B8C4D6]">
+                          {currentStep.description}
+                        </p>
+                      </div>
+
+                      {/* Connected Sequential Execution Line */}
+                      <div className="space-y-3 pt-1">
+                        <p className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#0D518C]/80 dark:text-[#41C0F2]/80">
+                          SEQUENTIAL ACTION STEPS
+                        </p>
+
+                        <div className="relative space-y-2.5 pl-4 border-l-2 border-[#0D518C]/20 dark:border-white/20">
+                          {currentStep.flow.map((item) => (
+                            <div key={item.title} className="relative group">
+                              {/* Timeline Dot */}
+                              <div className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-[#16202c] bg-[#0D518C] dark:bg-[#41C0F2]" />
+
+                              <div className="flex flex-wrap items-baseline gap-2">
+                                <span className="text-sm font-semibold text-[#0F1720] dark:text-[#F5F7FA]">
+                                  {item.title}
+                                </span>
+                                <span className="text-xs text-[#5C6795] dark:text-[#B8C4D6]">
+                                  — {item.detail}
+                                </span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Restrained Operational Outcome Signal */}
+                <div className="pt-2">
+                  <div className="flex items-center justify-between rounded-xl border border-[#0D518C]/15 dark:border-white/15 bg-[#0D518C]/[0.03] dark:bg-white/[0.05] px-4 py-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="h-2 w-2 rounded-full bg-[#41C0F2]" />
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0D518C] dark:text-[#41C0F2]">
+                        {currentStep.pillText}
+                      </span>
+                    </div>
+                    <span className="text-xs font-semibold text-[#0F1720] dark:text-[#F5F7FA]">
+                      {currentStep.metricText}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </InteractiveTilt>
           </div>
 
           {/* Left Column: Editorial Step Navigation List */}

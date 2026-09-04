@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next"
 import type { Metadata, Viewport } from "next"
-import { Poppins, Playfair_Display } from "next/font/google"
+import { Poppins, Playfair_Display, Caveat } from "next/font/google"
 
 import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
@@ -22,6 +22,13 @@ const playfair = Playfair_Display({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
+  display: "swap",
+})
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-caveat",
   display: "swap",
 })
 
@@ -134,9 +141,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${poppins.variable} ${playfair.variable} bg-background`}
+      className={`${poppins.variable} ${playfair.variable} ${caveat.variable} bg-background`}
     >
-      <body className="min-h-dvh font-sans antialiased">
+      <body className="min-h-dvh font-sans antialiased overflow-x-clip">
         <MouseEffects
           interactionMode="sniper"
           color="#0D518C"
@@ -162,7 +169,7 @@ export default function RootLayout({
           <div className="relative z-1 flex min-h-dvh flex-col">
             <Navbar />
 
-            <main className="relative z-1 flex-1">{children}</main>
+            <main className="relative z-1 flex-1 overflow-x-clip">{children}</main>
 
             <Footer />
           </div>

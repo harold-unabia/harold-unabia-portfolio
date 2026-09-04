@@ -4,6 +4,7 @@ import { Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ShuffleText } from "@/components/motion/shuffle-text";
+import { MagneticWrapper } from "@/components/motion/magnetic-wrapper";
 
 export function ContactSection() {
   return (
@@ -52,15 +53,17 @@ export function ContactSection() {
 
             {/* Right Vertically Centered CTA Button */}
             <div className="shrink-0">
-              <Button
-                size="lg"
-                nativeButton={false}
-                className="w-full sm:w-auto rounded-full bg-white text-[#0F1720] hover:bg-white/90 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 font-medium px-7 py-2.5 text-xs sm:text-sm"
-                render={<a href="/Harold_Unabia_Resume.pdf" download />}
-              >
-                <Download className="size-4" aria-hidden="true" />
-                Download Resume
-              </Button>
+              <MagneticWrapper pull={6}>
+                <Button
+                  size="lg"
+                  nativeButton={false}
+                  className="w-full sm:w-auto rounded-full bg-white text-[#0F1720] hover:bg-white/90 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 font-medium px-7 py-2.5 text-xs sm:text-sm"
+                  render={<a href="/Harold_Unabia_Resume.pdf" download />}
+                >
+                  <Download className="size-4" aria-hidden="true" />
+                  Download Resume
+                </Button>
+              </MagneticWrapper>
             </div>
           </div>
 

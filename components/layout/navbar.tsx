@@ -18,8 +18,10 @@ export function Navbar() {
 
       const sections = [
         "problems",
+        "projects",
         "workflow",
         "experience",
+        "certifications",
         "about",
         "contact",
       ];
@@ -98,6 +100,8 @@ export function Navbar() {
         element.getBoundingClientRect().top + window.pageYOffset;
       setActiveSection(id);
       window.scrollTo({ top: elementPosition - offset, behavior: "smooth" });
+    } else {
+      window.location.href = id === "home" ? "/" : `/#${id}`;
     }
     if (isMobileMenuOpen) {
       setIsMobileMenuOpen(false);
@@ -112,8 +116,10 @@ export function Navbar() {
   // Removed "Tools" from Navbar completely as requested
   const navLinks = [
     { href: "#problems", label: "Problems I Solve", id: "problems" },
+    { href: "#projects", label: "Projects", id: "projects" },
     { href: "#workflow", label: "How I Work", id: "workflow" },
     { href: "#experience", label: "Experience", id: "experience" },
+    { href: "#certifications", label: "Certifications", id: "certifications" },
     { href: "#about", label: "About", id: "about" },
   ];
 

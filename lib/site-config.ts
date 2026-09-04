@@ -47,6 +47,10 @@ export const mainNav = [
     href: "#problems",
   },
   {
+    title: "Projects",
+    href: "#projects",
+  },
+  {
     title: "How I Work",
     href: "#workflow",
   },
