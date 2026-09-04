@@ -13,3 +13,11 @@ __v0_jsx-dev-runtime.ts
 node_modules
 .next/
 .DS_Store
+
+# Tool and development folders
+.agents/
+.codex/
+.onemore/
+.vscode/
+.mcp.json
+tsconfig.tsbuildinfo
